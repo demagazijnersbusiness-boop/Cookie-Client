@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "nl.cookieclient.mc.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["OwnNameTagMixin", "PlayerNameMixin", "TabNameMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

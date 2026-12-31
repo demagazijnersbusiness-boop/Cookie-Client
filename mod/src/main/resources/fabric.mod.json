@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "cookieclient",
+  "version": "${version}",
+  "name": "Crystal Client",
+  "description": "Crystal Client main menu, HUD and fair quality-of-life mods.",
+  "icon": "assets/cookieclient/icon.png",
+  "environment": "client",
+  "mixins": ["cookieclient.mixins.json"],
+  "entrypoints": { "client": ["nl.cookieclient.mc.CookieClientMod"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

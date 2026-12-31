@@ -1,0 +1,65 @@
+# Builds the Windows download and puts it on the Releases page.
+# Start it by publishing a tag that begins with "v", for example v2.3.0.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that a contact address is filled in
+        run: |
+          if grep -q "YOUR-EMAIL" RELEASE_NOTES.md; then
+            echo "::error::Put your contact e-mail in RELEASE_NOTES.md first."
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Build the mod
+        working-directory: mod
+        run: |
+          sh ./gradlew build --no-daemon
+          cp "build/libs/cookie-client-mod-$(grep '^mod_version=' gradle.properties | cut -d= -f2).jar" ../cookie-client-mod.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: cookie-client-mod.jar
+  windows:
+    needs: mod
+    runs-on: windows-latest
+    env:
+      # Repository variable: Settings > Secrets and variables > Actions > Variables.
+      COOKIE_SERVER: ${{ vars.COOKIE_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the server address
+        shell: bash
+        run: |
+          case "$COOKIE_SERVER" in
+            https://*) ;;
+            *) echo "::error::Set the repository variable COOKIE_SERVER to your https address."; exit 1 ;;
+          esac
+      - uses: actions/download-artifact@v4
+        with:
+          name: mod
+      - name: Build the launcher
+        run: cargo build --release
+      - name: Pack the download
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item target/release/cookie-client.exe dist/CrystalClient.exe
+          Copy-Item cookie-client-mod.jar dist/
+          Copy-Item RELEASE_NOTES.md dist/README.txt
+          Compress-Archive -Path dist/* -DestinationPath CrystalClient-Windows.zip
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" CrystalClient-Windows.zip --title "Crystal Client $GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md

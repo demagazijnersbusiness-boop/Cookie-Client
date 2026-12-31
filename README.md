@@ -1,43 +1,59 @@
-# Cookie Client
+# Crystal Client 2.3
 
-An independent Minecraft: Java Edition client project focused on a clean interface, customization, and a user-friendly experience.
+## Start (Windows 10/11)
+1. Once: install Rust (https://rustup.rs) and Visual Studio Build Tools with "Desktop development with C++".
+2. Unzip into a NEW folder.
+3. Double-click `START-SERVER.bat` (needs Python, https://python.org) and leave that window open.
+4. Double-click `START.bat`.
 
-> **Project status:** In development. Features described here are project goals and may change as development progresses.
+## The in-game mod (Fabric, Minecraft 26.4)
+1. Once: install Java 25 (JDK) from https://adoptium.net and tick "Set JAVA_HOME".
+2. Double-click `BUILD-MOD.bat`. If it fails, send `mod\build-log.txt`.
+3. Start the launcher, pick a Fabric 26.4 installation and press Launch.
 
-## About
+Right Shift opens the mod menu, C zooms. On the pause screen (Esc) use the **Crystal Mods** button at
+the top left. Press F5 to see your own name tag with its crystal (gold with Crystal+). Other players'
+crystals show when they use Crystal Client with the same server.
 
-Cookie Client is a third-party client project. The goal is to bring together a polished custom interface and configurable client-side features in one convenient experience.
+The menus, HUD mods and server connection are tested outside Minecraft. The part that talks to
+Minecraft itself (including the vanilla panorama behind the title screen) has not been run in the game.
 
-Cookie Client is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft.
+## Owner and Mod
+| Player | Role |
+|---|---|
+| itsscapy | Owner |
+| itsdka321 | Mod |
 
-## Planned features
+Both get a **Staff** page in the launcher to give crystals or Crystal+ for free (to one player or to
+everyone playing right now) and to send an announcement to everyone. Announcements show at the top of
+the launcher and in game, and stop after 10 minutes.
 
-- A custom, modern user interface.
-- Client-side customization options.
-- A modular approach to optional client-side modifications.
-- Performance-conscious design.
-- Clear settings and configuration.
+- The server decides who is staff, after Mojang has confirmed the account. Editing the launcher or
+  mod does not give anyone a role.
+- A role is locked to the first account that signs in with that name. Keep `server/cookie.db`.
+- To change the names, edit `STAFF` at the top of `server/server.py` and restart the server.
+- A player must have signed in once before you can give them something.
 
-This list describes intended functionality, not a guarantee that every feature is currently implemented.
+## The server
+Crystals, Crystal+, the pass, codes, friends, badges and announcements go through `server/server.py`.
+On `127.0.0.1` this works **only on your own PC**. To reach other players, host it with **https**:
 
-## Account authentication and game ownership
+1. Put `server.py` on a VPS or host and run `python server.py serve --host 127.0.0.1` behind an https
+   proxy (for example Caddy). On a host with its own proxy use `--host 0.0.0.0` and set
+   `TRUST_PROXY=1`. Back up `cookie.db`.
+2. Build the launcher with the address inside, so players set up nothing:
+   `set COOKIE_SERVER=https://your-address` and then `START.bat`.
 
-Cookie Client is intended to use the official Microsoft sign-in flow and the supported Minecraft account/session mechanisms.
+Make a code (on the server): `python server.py code WELCOME --cookies 50 --plus-days 0 --uses 100`
 
-The client must verify that a user owns a legitimate copy of Minecraft before enabling gameplay or access to multiplayer servers. It will not bypass, disable, or interfere with Microsoft authentication, Minecraft ownership checks, licensing requirements, or other security features.
+Rules: 1 crystal per 30 minutes, at most 8 a day. Crystal+ costs 50 crystals for 30 days.
+Pass: 1 XP per minute, 30 tiers of 120 XP, runs in 2027. To test before January 1, set
+`PASS_ALWAYS=1` before starting the server.
 
-## Requirements
+Some internal names still say "cookie" (folders, `cookie.db`, `--cookies`) so that existing accounts
+and installations keep working.
 
-Requirements will be documented here as the project develops. Use a legitimate Minecraft: Java Edition account.
+This is not an official Minecraft product and is not endorsed by Mojang or Microsoft.
 
-## Installation
-
-Installation instructions will be added when development produces a usable release. No official release is currently documented here.
-
-## Feedback and contact
-
-For questions, suggestions, or bug reports, please use the repository's [Issues](https://github.com/demagazijnersbusiness-boop/Cookie-Client/issues) page.
-
-## Disclaimer
-
-Minecraft is a trademark of Mojang Studios. Cookie Client is an independent community project and is not an official Minecraft product.
+## Development
+`cargo test`, `python server/test_server.py`, `mod/test-core.sh` (Linux/macOS).

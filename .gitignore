@@ -1,0 +1,10 @@
+/target
+/mod/build
+/mod/.gradle
+/mod/run
+/mod/build-log.txt
+/cookie-client-mod.jar
+# Player data must never be published.
+*.db
+*.db-*
+__pycache__/

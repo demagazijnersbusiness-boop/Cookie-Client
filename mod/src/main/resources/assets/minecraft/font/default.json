@@ -1,0 +1,6 @@
+{
+  "providers": [
+    { "type": "bitmap", "file": "cookieclient:font/badge.png", "ascent": 8, "height": 9, "chars": ["\uE0C0"] },
+    { "type": "bitmap", "file": "cookieclient:font/badge_plus.png", "ascent": 8, "height": 9, "chars": ["\uE0C1"] }
+  ]
+}
