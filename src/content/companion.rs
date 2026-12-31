@@ -14,6 +14,24 @@ pub fn supported(instance: &Instance) -> bool {
         && (instance.game_version == "26.4" || instance.game_version.starts_with("26.4."))
 }
 
+/// The mod as it was when this launcher was built; empty if it was not built then.
+const BUILT_IN: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/mod.jar"));
+
+/// Writes the built-in mod into `dir` and returns where it is.
+pub fn built_in(dir: &Path) -> Option<PathBuf> {
+    unpack(BUILT_IN, dir)
+}
+
+fn unpack(bytes: &[u8], dir: &Path) -> Option<PathBuf> {
+    if bytes.is_empty() {
+        return None;
+    }
+    let path = dir.join(JAR);
+    fs::create_dir_all(dir).ok()?;
+    fs::write(&path, bytes).ok()?;
+    Some(path)
+}
+
 /// Looks for the jar the user built: next to the launcher, or in the project folder.
 pub fn find_jar(exe: &Path) -> Option<PathBuf> {
     let beside = exe.parent()?;
@@ -177,6 +195,18 @@ mod tests {
         fs::write(dir.join("mods").join(format!("{JAR}.disabled")), b"off").unwrap();
         sync(&dir, Some(&jar), true).unwrap();
         assert!(!target.exists());
+    }
+
+    #[test]
+    fn unpacks_the_built_in_mod() {
+        let dir = temp("unpack").join("config");
+        assert_eq!(unpack(b"", &dir), None);
+        let path = unpack(b"jar", &dir).unwrap();
+        assert_eq!(fs::read(path).unwrap(), b"jar");
+        // Release builds set this: a download without the mod must not be published.
+        if std::env::var_os("REQUIRE_MOD").is_some() {
+            assert!(BUILT_IN.starts_with(b"PK"), "the mod was not built in");
+        }
     }
 
     #[test]

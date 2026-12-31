@@ -34,6 +34,7 @@ jobs:
     needs: mod
     runs-on: windows-latest
     env:
+      REQUIRE_MOD: "1"
       # Repository variable: Settings > Secrets and variables > Actions > Variables.
       COOKIE_SERVER: ${{ vars.COOKIE_SERVER }}
     steps:
@@ -49,13 +50,14 @@ jobs:
         with:
           name: mod
       - name: Build the launcher
-        run: cargo build --release
+        run: |
+          cargo test --release
+          cargo build --release
       - name: Pack the download
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path dist | Out-Null
           Copy-Item target/release/cookie-client.exe dist/CrystalClient.exe
-          Copy-Item cookie-client-mod.jar dist/
           Copy-Item RELEASE_NOTES.md dist/README.txt
           Compress-Archive -Path dist/* -DestinationPath CrystalClient-Windows.zip
       - name: Publish the release

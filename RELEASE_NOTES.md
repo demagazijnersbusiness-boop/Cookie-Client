@@ -6,7 +6,7 @@ Made by: Marlon. Contact: YOUR-EMAIL
 
 ## Install (Windows 10/11)
 1. Download `CrystalClient-Windows.zip` and unzip it into a folder of its own.
-2. Run `CrystalClient.exe`. Keep `cookie-client-mod.jar` next to it.
+2. Run `CrystalClient.exe`. The Crystal mod is built in.
 3. Sign in with your Microsoft account. You need to own Minecraft: Java Edition.
 4. Pick the Fabric 26.4 installation and press Launch.
 

@@ -8,7 +8,8 @@
 
 ## The in-game mod (Fabric, Minecraft 26.4)
 1. Once: install Java 25 (JDK) from https://adoptium.net and tick "Set JAVA_HOME".
-2. Double-click `BUILD-MOD.bat`. If it fails, send `mod\build-log.txt`.
+2. Double-click `BUILD-MOD.bat`, then `START.bat`. The mod is built into the .exe and installed at every
+   launch of a Fabric 26.4 installation. If the build fails, send `mod\build-log.txt`.
 3. Start the launcher, pick a Fabric 26.4 installation and press Launch.
 
 Right Shift opens the mod menu, C zooms. On the pause screen (Esc) use the **Crystal Mods** button at

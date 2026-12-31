@@ -1207,9 +1207,11 @@ fn prepare_cookie_mod(
         }
         return;
     }
-    let jar = std::env::current_exe()
-        .ok()
-        .and_then(|exe| companion::find_jar(&exe));
+    let jar = companion::built_in(&game_dir.join("config").join("cookieclient")).or_else(|| {
+        std::env::current_exe()
+            .ok()
+            .and_then(|exe| companion::find_jar(&exe))
+    });
     if jar.is_none() && !game_dir.join("mods").join(companion::JAR).is_file() {
         report("Crystal mod not built yet: run BUILD-MOD.bat (see README).".into());
         return;
