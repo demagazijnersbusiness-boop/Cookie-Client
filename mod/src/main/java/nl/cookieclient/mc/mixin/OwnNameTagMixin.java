@@ -16,7 +16,7 @@ public abstract class OwnNameTagMixin {
             CallbackInfoReturnable<Boolean> info) {
         var minecraft = Minecraft.getInstance();
         // Not in menus: the player picture in the inventory stays clean.
-        if (entity == minecraft.player && Minecraft.renderNames()
+        if (entity == minecraft.player
                 && minecraft.gui.screen() == null && !entity.isInvisible()) {
             info.setReturnValue(true);
         }
