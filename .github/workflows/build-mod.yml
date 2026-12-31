@@ -22,4 +22,4 @@ jobs:
       - name: Show how the game decides on name tags
         working-directory: mod
         if: always()
-        run: javap -p -c -classpath "$HOME/.gradle/caches/fabric-loom/26.4/minecraft-client.jar" net.minecraft.client.renderer.entity.LivingEntityRenderer | grep -A70 "boolean shouldShowName(T, double)" | grep -E "invoke|getfield|getstatic"
+        run: javap -p -c -classpath "$HOME/.gradle/caches/fabric-loom/26.4/minecraft-client.jar" net.minecraft.client.renderer.entity.LivingEntityRenderer | grep -A140 "boolean shouldShowName(T, double)" | grep -E "invoke|getfield|getstatic"
