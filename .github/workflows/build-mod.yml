@@ -19,12 +19,3 @@ jobs:
         with:
           name: cookie-client-mod
           path: mod/build/libs/*.jar
-      - name: Show the game methods the mod hooks into
-        working-directory: mod
-        run: |
-          JAR=$(find ~/.gradle .gradle -name '*.jar' -size +10M -print0 | xargs -0 -I{} sh -c 'unzip -l "{}" | grep -q "net/minecraft/client/gui/screens/Screen.class" && echo "{}"' | head -1)
-          echo "game jar: $JAR"
-          for c in client.gui.screens.Screen client.gui.screens.TitleScreen client.renderer.entity.LivingEntityRenderer client.renderer.entity.player.AvatarRenderer client.renderer.entity.EntityRenderer world.entity.player.Player client.gui.components.PlayerTabOverlay client.gui.screens.PauseScreen; do
-            echo "== $c"
-            javap -p -s -classpath "$JAR" "net.minecraft.$c" | grep -A1 -E "extractPanorama|extractBackground|shouldShowName|getDisplayName|getNameForDisplay|extractNameTags" || true
-          done

@@ -1,0 +1,19 @@
+# Checks that the launcher builds on Windows and keeps the .exe as a download.
+name: Build Windows launcher
+on:
+  push:
+    paths: ["src/**", "Cargo.*", "build.rs", "assets/**", ".github/workflows/build-windows.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrystalClient-exe
+          path: target/release/cookie-client.exe
